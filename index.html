@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f3">
+    <meta name="description" content="Trouvez un hébergement à N'Djamena avec TchadStay.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23245b46'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia' font-size='27' fill='white'%3ET%3C/text%3E%3C/svg%3E">
+    <title>TchadStay — Séjournez au Tchad</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="TchadStay, accueil">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>Tchad<span class="brand-accent">Stay</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Navigation principale">
+        <button class="text-button" id="host-open">Proposer un logement</button>
+        <button class="account-button" id="account-open">
+          <span aria-hidden="true">☰</span>
+          <span class="avatar" aria-hidden="true">T</span>
+          <span class="sr-only">Ouvrir le compte</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> N'DJAMENA, TCHAD</p>
+          <h1>Le bon endroit.<br><span>Le bon séjour.</span></h1>
+          <p class="hero-copy">Des logements accueillants pour découvrir N'Djamena à votre rythme.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="arch arch-back"></div>
+          <div class="arch arch-front"></div>
+          <div class="art-plant plant-one">✳</div>
+          <div class="art-plant plant-two">✳</div>
+          <div class="art-caption">Votre séjour<br>commence ici.</div>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Rechercher un logement">
+        <label class="search-field location-field">
+          <span class="field-icon" aria-hidden="true">⌖</span>
+          <span class="field-copy"><span class="field-label">Destination</span>
+            <select id="location">
+              <option value="">Tous les quartiers</option>
+              <option>Centre-ville</option>
+              <option>Farcha</option>
+              <option>Sabangali</option>
+              <option>Moursal</option>
+              <option>Chagoua</option>
+            </select>
+          </span>
+        </label>
+        <label class="search-field">
+          <span class="field-icon" aria-hidden="true">▦</span>
+          <span class="field-copy"><span class="field-label">Arrivée</span>
+            <input id="checkin" type="date" aria-label="Date d'arrivée">
+          </span>
+        </label>
+        <label class="search-field">
+          <span class="field-icon" aria-hidden="true">▦</span>
+          <span class="field-copy"><span class="field-label">Départ</span>
+            <input id="checkout" type="date" aria-label="Date de départ">
+          </span>
+        </label>
+        <label class="search-field guest-field">
+          <span class="field-icon" aria-hidden="true">♙</span>
+          <span class="field-copy"><span class="field-label">Voyageurs</span>
+            <select id="guests" aria-label="Nombre de voyageurs">
+              <option value="1">1 voyageur</option>
+              <option value="2" selected>2 voyageurs</option>
+              <option value="3">3 voyageurs</option>
+              <option value="4">4 voyageurs</option>
+              <option value="5">5 voyageurs</option>
+            </select>
+          </span>
+        </label>
+        <button class="search-button" id="search-button"><span aria-hidden="true">⌕</span> Rechercher</button>
+      </section>
+
+      <section class="stays-section" id="stays">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FAITES COMME CHEZ VOUS</p>
+            <h2>Des séjours qui vous ressemblent</h2>
+          </div>
+          <span class="results-count" id="results-count"></span>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrer par type de logement">
+          <button class="filter-chip active" data-type="Tous">Tous les logements</button>
+          <button class="filter-chip" data-type="Appartement"><span aria-hidden="true">⌂</span> Appartements</button>
+          <button class="filter-chip" data-type="Hôtel"><span aria-hidden="true">▤</span> Hôtels</button>
+          <button class="filter-chip" data-type="Maison"><span aria-hidden="true">⌂</span> Maisons</button>
+          <button class="filter-chip favorites-filter" id="favorites-filter"><span aria-hidden="true">♡</span> Mes favoris</button>
+        </div>
+        <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>Aucun logement trouvé</h3>
+          <p>Essayez un autre quartier ou retirez le filtre sélectionné.</p>
+          <button class="outline-button" id="reset-filters">Voir tous les logements</button>
+        </div>
+      </section>
+
+      <section class="host-banner">
+        <div>
+          <p class="eyebrow">VOUS AVEZ UN LOGEMENT ?</p>
+          <h2>Accueillez le monde chez vous.</h2>
+          <p>Rejoignez les hôtes TchadStay et faites découvrir votre quartier.</p>
+        </div>
+        <button class="light-button" id="host-banner-open">Proposer mon logement <span aria-hidden="true">→</span></button>
+        <span class="banner-sun" aria-hidden="true">✳</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">T</span><span>Tchad<span class="brand-accent">Stay</span></span></a>
+      <span>Des séjours simples, au cœur du Tchad.</span>
+      <span>© 2026 TchadStay · N'Djamena</span>
+    </footer>
+
+    <dialog id="booking-dialog" class="dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Fermer">×</button></form>
+      <div id="booking-content"></div>
+    </dialog>
+
+    <dialog id="host-dialog" class="dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Fermer">×</button></form>
+      <div class="dialog-content">
+        <p class="eyebrow">DEVENEZ HÔTE</p>
+        <h2>Faites découvrir votre logement.</h2>
+        <p class="dialog-intro">Laissez vos coordonnées. Notre équipe vous accompagnera pour publier votre annonce.</p>
+        <form id="host-form" class="stacked-form">
+          <label>Votre nom<input name="name" required autocomplete="name" placeholder="Ex. Amina Mahamat"></label>
+          <label>Téléphone<input name="phone" required type="tel" autocomplete="tel" placeholder="+235 …"></label>
+          <label>Quartier du logement
+            <select name="district" required>
+              <option value="">Choisir un quartier</option>
+              <option>Centre-ville</option><option>Farcha</option><option>Sabangali</option><option>Moursal</option><option>Chagoua</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Envoyer ma demande</button>
+        </form>
+        <p class="form-message" id="host-message" role="status"></p>
+      </div>
+    </dialog>
+
+    <dialog id="account-dialog" class="dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Fermer">×</button></form>
+      <div class="dialog-content">
+        <p class="eyebrow">BIENVENUE CHEZ TCHADSTAY</p>
+        <h2>Votre prochain séjour vous attend.</h2>
+        <p class="dialog-intro">La création de compte sera bientôt disponible. Pour cette démo, vous pouvez explorer les logements et enregistrer vos favoris sur cet appareil.</p>
+        <button class="primary-button" id="account-done">Continuer à explorer</button>
+      </div>
+    </dialog>
+  </body>
+</html>

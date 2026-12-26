@@ -1,0 +1,223 @@
+const stays = [
+  {
+    id: 'terrasse-sabangali', type: 'Appartement', neighborhood: 'Sabangali',
+    title: 'Appartement lumineux avec terrasse', capacity: 4, rooms: '2 chambres · 3 lits',
+    price: 35000, rating: '4,92', image: 'assets/sabangali-apartment.svg',
+    alt: 'Salon lumineux avec canapé et plantes'
+  },
+  {
+    id: 'jardin-farcha', type: 'Maison', neighborhood: 'Farcha',
+    title: 'Maison paisible avec jardin', capacity: 5, rooms: '3 chambres · 4 lits',
+    price: 48000, rating: '4,88', image: 'assets/farcha-house.svg',
+    alt: 'Maison contemporaine ouverte sur un jardin'
+  },
+  {
+    id: 'hotel-centre', type: 'Hôtel', neighborhood: 'Centre-ville',
+    title: 'Chambre élégante en centre-ville', capacity: 2, rooms: '1 chambre · 1 grand lit',
+    price: 28000, rating: '4,81', image: 'assets/city-hotel.svg',
+    alt: 'Chambre d’hôtel claire et élégante'
+  },
+  {
+    id: 'studio-moursal', type: 'Appartement', neighborhood: 'Moursal',
+    title: 'Studio cosy au cœur de Moursal', capacity: 2, rooms: 'Studio · 1 grand lit',
+    price: 22000, rating: '4,76', image: 'assets/moursal-studio.svg',
+    alt: 'Studio confortable avec un coin salon'
+  },
+  {
+    id: 'maison-chagoua', type: 'Maison', neighborhood: 'Chagoua',
+    title: 'Maison familiale et spacieuse', capacity: 6, rooms: '3 chambres · 5 lits',
+    price: 42000, rating: '4,95', image: 'assets/chagoua-home.svg',
+    alt: 'Intérieur chaleureux d’une maison familiale'
+  },
+  {
+    id: 'hotel-sabangali', type: 'Hôtel', neighborhood: 'Sabangali',
+    title: 'Suite confortable près du fleuve', capacity: 3, rooms: '1 chambre · 2 lits',
+    price: 39000, rating: '4,86', image: 'assets/suite-sabangali.svg',
+    alt: 'Suite confortable aux tons naturels'
+  }
+];
+
+const grid = document.querySelector('#listing-grid');
+const emptyState = document.querySelector('#empty-state');
+const resultsCount = document.querySelector('#results-count');
+const bookingDialog = document.querySelector('#booking-dialog');
+const hostDialog = document.querySelector('#host-dialog');
+const accountDialog = document.querySelector('#account-dialog');
+const dateFormatter = new Intl.NumberFormat('fr-FR');
+let selectedType = 'Tous';
+let favoritesOnly = false;
+let activeStay = null;
+const favorites = new Set(JSON.parse(localStorage.getItem('tchadstay-favorites') || '[]'));
+
+function getNightCount() {
+  const start = document.querySelector('#checkin').value;
+  const end = document.querySelector('#checkout').value;
+  if (!start || !end) return 1;
+  const nights = Math.ceil((new Date(`${end}T00:00:00`) - new Date(`${start}T00:00:00`)) / 86400000);
+  return nights > 0 ? nights : 1;
+}
+
+function renderStays() {
+  const district = document.querySelector('#location').value;
+  const guests = Number(document.querySelector('#guests').value);
+  const filtered = stays.filter((stay) =>
+    (selectedType === 'Tous' || stay.type === selectedType) &&
+    (!district || stay.neighborhood === district) &&
+    stay.capacity >= guests &&
+    (!favoritesOnly || favorites.has(stay.id))
+  );
+
+  resultsCount.textContent = `${filtered.length} logement${filtered.length === 1 ? '' : 's'}`;
+  grid.innerHTML = filtered.map((stay) => `
+    <article class="listing-card">
+      <div class="listing-image">
+        <img src="${stay.image}" alt="${stay.alt}" loading="lazy">
+        <span class="badge">${stay.type}</span>
+        <button class="favorite-button ${favorites.has(stay.id) ? 'is-favorite' : ''}" data-favorite="${stay.id}" aria-label="${favorites.has(stay.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-pressed="${favorites.has(stay.id)}">${favorites.has(stay.id) ? '♥' : '♡'}</button>
+      </div>
+      <div class="listing-info">
+        <div class="listing-title-row">
+          <div><h3 class="listing-title">${stay.title}</h3><p class="listing-meta">${stay.neighborhood} · ${stay.rooms}</p></div>
+          <span class="rating"><span>★</span> ${stay.rating}</span>
+        </div>
+        <p class="listing-price"><strong>${dateFormatter.format(stay.price)} FCFA</strong> / nuit</p>
+      </div>
+    </article>
+  `).join('');
+
+  emptyState.hidden = filtered.length > 0;
+  grid.hidden = filtered.length === 0;
+  grid.querySelectorAll('.favorite-button').forEach((button) => {
+    button.addEventListener('click', () => toggleFavorite(button.dataset.favorite));
+  });
+  grid.querySelectorAll('.listing-card').forEach((card, index) => {
+    card.addEventListener('click', (event) => {
+      if (!event.target.closest('.favorite-button')) openBooking(filtered[index]);
+    });
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Voir ${filtered[index].title}`);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openBooking(filtered[index]);
+      }
+    });
+  });
+}
+
+function toggleFavorite(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  localStorage.setItem('tchadstay-favorites', JSON.stringify([...favorites]));
+  renderStays();
+}
+
+function openBooking(stay) {
+  activeStay = stay;
+  const nights = getNightCount();
+  const start = document.querySelector('#checkin').value;
+  const end = document.querySelector('#checkout').value;
+  const bookingContent = document.querySelector('#booking-content');
+  bookingContent.innerHTML = `
+    <img class="booking-photo" src="${stay.image}" alt="${stay.alt}">
+    <div class="booking-body">
+      <p class="eyebrow">${stay.type.toUpperCase()} · ${stay.neighborhood.toUpperCase()}</p>
+      <h2>${stay.title}</h2>
+      <p class="booking-detail">${stay.rooms} · jusqu'à ${stay.capacity} voyageurs</p>
+      <div class="booking-cost"><span>${dateFormatter.format(stay.price)} FCFA × ${nights} nuit${nights > 1 ? 's' : ''}</span><strong>${dateFormatter.format(stay.price * nights)} FCFA</strong></div>
+      <form id="booking-form">
+        <div class="payment-options">
+          <label class="payment-option"><input type="radio" name="payment" value="place" checked> Payer sur place</label>
+          <label class="payment-option"><input type="radio" name="payment" value="mobile"> Mobile Money (à confirmer avec l'hôte)</label>
+        </div>
+        <button class="primary-button" type="submit">Demander une réservation</button>
+      </form>
+    </div>`;
+  bookingContent.querySelector('#booking-form').addEventListener('submit', confirmBooking);
+  bookingDialog.showModal();
+  if (start && end && new Date(end) <= new Date(start)) {
+    document.querySelector('#booking-form').insertAdjacentHTML('afterbegin', '<p class="form-message">La date de départ doit être après la date d’arrivée.</p>');
+  }
+}
+
+function confirmBooking(event) {
+  event.preventDefault();
+  const start = document.querySelector('#checkin').value;
+  const end = document.querySelector('#checkout').value;
+  if (start && end && new Date(end) <= new Date(start)) {
+    const note = document.querySelector('#booking-form .form-message');
+    if (note) note.textContent = 'La date de départ doit être après la date d’arrivée.';
+    return;
+  }
+  const payment = new FormData(event.currentTarget).get('payment');
+  document.querySelector('#booking-content').innerHTML = `
+    <div class="booking-confirmation">
+      <div class="confirmation-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow">DEMANDE PRÉPARÉE</p>
+      <h2>Votre séjour vous attend.</h2>
+      <p>Votre demande pour <strong>${activeStay.title}</strong> est prête. Dans la version complète, l'hôte sera contacté pour confirmer la disponibilité${payment === 'mobile' ? ' et les modalités Mobile Money' : ''}.</p>
+      <button class="primary-button" id="booking-done">Continuer à explorer</button>
+    </div>`;
+  document.querySelector('#booking-done').addEventListener('click', () => bookingDialog.close());
+}
+
+document.querySelectorAll('.filter-chip[data-type]').forEach((button) => {
+  button.addEventListener('click', () => {
+    favoritesOnly = false;
+    document.querySelector('#favorites-filter').classList.remove('active');
+    selectedType = button.dataset.type;
+    document.querySelectorAll('.filter-chip[data-type]').forEach((chip) => chip.classList.toggle('active', chip === button));
+    renderStays();
+  });
+});
+
+document.querySelector('#favorites-filter').addEventListener('click', (event) => {
+  favoritesOnly = !favoritesOnly;
+  selectedType = 'Tous';
+  document.querySelectorAll('.filter-chip[data-type]').forEach((chip) => chip.classList.toggle('active', chip.dataset.type === 'Tous'));
+  event.currentTarget.classList.toggle('active', favoritesOnly);
+  renderStays();
+});
+
+document.querySelector('#search-button').addEventListener('click', () => {
+  favoritesOnly = false;
+  document.querySelector('#favorites-filter').classList.remove('active');
+  renderStays();
+  document.querySelector('#stays').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+document.querySelector('#reset-filters').addEventListener('click', () => {
+  document.querySelector('#location').value = '';
+  document.querySelector('#guests').value = '2';
+  selectedType = 'Tous';
+  favoritesOnly = false;
+  document.querySelector('#favorites-filter').classList.remove('active');
+  document.querySelectorAll('.filter-chip[data-type]').forEach((chip) => chip.classList.toggle('active', chip.dataset.type === 'Tous'));
+  renderStays();
+});
+
+function showHostDialog() {
+  document.querySelector('#host-message').textContent = '';
+  hostDialog.showModal();
+}
+document.querySelector('#host-open').addEventListener('click', showHostDialog);
+document.querySelector('#host-banner-open').addEventListener('click', showHostDialog);
+document.querySelector('#account-open').addEventListener('click', () => accountDialog.showModal());
+document.querySelector('#account-done').addEventListener('click', () => accountDialog.close());
+document.querySelector('#host-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  document.querySelector('#host-message').textContent = 'Merci ! Votre demande est enregistrée dans cette démo. Notre équipe vous contactera dans la version complète.';
+  event.currentTarget.reset();
+});
+
+const today = new Date();
+const tomorrow = new Date(today);
+tomorrow.setDate(today.getDate() + 1);
+const afterTomorrow = new Date(today);
+afterTomorrow.setDate(today.getDate() + 2);
+const toDateValue = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+document.querySelector('#checkin').value = toDateValue(tomorrow);
+document.querySelector('#checkout').value = toDateValue(afterTomorrow);
+document.querySelector('#checkin').min = toDateValue(today);
+document.querySelector('#checkout').min = toDateValue(tomorrow);
+renderStays();
