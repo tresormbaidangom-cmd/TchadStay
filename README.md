@@ -14,4 +14,4 @@ Ouvrir `index.html` dans un navigateur. Le prototype est statique et ne nécessi
 - Demande de réservation avec paiement sur place ou Mobile Money
 - Formulaire de démonstration pour proposer un logement
 
-Les annonces de logements sont des exemples fictifs. Radisson Blu, Kempinski, Hôtel Toumaï, Ledger Plaza et La Tchadienne sont affichés comme pistes à vérifier, pas comme partenaires confirmés : leur nom officiel, activité, présence, localisation et coordonnées restent à valider. Aucune réservation ni aucun paiement n'est envoyé à un serveur.
+Les annonces sont des exemples de démonstration. Les cinq hôtels cités ont un tarif, une note, une capacité, une localisation et une disponibilité fictifs pour illustrer le parcours de réservation ; ils ne sont pas présentés comme partenaires confirmés. Les réservations sont simulées, et aucun paiement ni aucune demande n'est envoyé à un serveur.

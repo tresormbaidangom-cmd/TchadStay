@@ -34,6 +34,36 @@ const stays = [
     title: 'Suite confortable près du fleuve', capacity: 3, rooms: '1 chambre · 2 lits',
     price: 39000, rating: '4,86', image: 'assets/suite-sabangali.svg',
     alt: 'Suite confortable aux tons naturels'
+  },
+  {
+    id: 'radisson-blu-demo', type: 'Hôtel', neighborhood: "N'Djamena",
+    title: 'Radisson Blu', capacity: 2, rooms: 'Chambre · 1 grand lit',
+    price: 50000, rating: '4,80', image: 'assets/city-hotel.svg',
+    alt: 'Illustration de chambre d’hôtel pour la démonstration'
+  },
+  {
+    id: 'kempinski-demo', type: 'Hôtel', neighborhood: "N'Djamena",
+    title: 'Kempinski', capacity: 2, rooms: 'Chambre · 1 grand lit',
+    price: 50000, rating: '4,80', image: 'assets/suite-sabangali.svg',
+    alt: 'Illustration de suite d’hôtel pour la démonstration'
+  },
+  {
+    id: 'hotel-toumai-demo', type: 'Hôtel', neighborhood: "N'Djamena",
+    title: 'Hôtel Toumaï', capacity: 2, rooms: 'Chambre · 1 grand lit',
+    price: 50000, rating: '4,80', image: 'assets/moursal-studio.svg',
+    alt: 'Illustration de chambre d’hôtel pour la démonstration'
+  },
+  {
+    id: 'ledger-plaza-demo', type: 'Hôtel', neighborhood: "N'Djamena",
+    title: 'Ledger Plaza', capacity: 2, rooms: 'Chambre · 1 grand lit',
+    price: 50000, rating: '4,80', image: 'assets/farcha-house.svg',
+    alt: 'Illustration d’hébergement pour la démonstration'
+  },
+  {
+    id: 'la-tchadienne-demo', type: 'Hôtel', neighborhood: "N'Djamena",
+    title: 'La Tchadienne', capacity: 2, rooms: 'Chambre · 1 grand lit',
+    price: 50000, rating: '4,80', image: 'assets/chagoua-home.svg',
+    alt: 'Illustration d’hébergement pour la démonstration'
   }
 ];
 
