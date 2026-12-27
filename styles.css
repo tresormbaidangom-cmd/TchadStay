@@ -60,6 +60,19 @@ h1 span { color: var(--green); }
 .search-button:hover, .primary-button:hover { transform: translateY(-1px); background: var(--green-dark); }
 .search-button span { font-size: 20px; }
 
+.hotel-directory { max-width: 1130px; margin: 56px auto 0; padding: 0 24px; }
+.hotel-directory .section-heading { margin-bottom: 11px; }
+.directory-note { max-width: 760px; margin-bottom: 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.hotel-directory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.directory-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.directory-art { height: 105px; display: grid; place-items: center; background: #e9eee4; color: var(--green); }
+.directory-art span { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(36, 91, 70, .35); border-radius: 50%; font-family: Georgia, serif; font-size: 24px; }
+.directory-info { padding: 14px 16px 16px; }
+.directory-status { display: inline-block; margin-bottom: 8px; padding: 5px 8px; border-radius: 12px; background: #f6edda; color: #785c2d; font-size: 9px; font-weight: 700; }
+.directory-info h3 { margin: 0 0 5px; font-size: 14px; }
+.directory-info p { min-height: 32px; margin: 0 0 11px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.directory-unavailable { color: #6e756f; font-size: 10px; font-weight: 600; }
+
 .stays-section { max-width: 1130px; margin: 64px auto 70px; padding: 0 24px; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .section-heading .eyebrow { margin-bottom: 8px; }
@@ -141,6 +154,7 @@ h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 
   .location-field, .guest-field { border-bottom: 1px solid var(--line); }
   .location-field, .guest-field { grid-column: span 1; }
   .search-button { grid-column: span 2; margin-top: 7px; }
+  .hotel-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stays-section { margin-top: 48px; }
   .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 16px; }
   .listing-image { height: 190px; }
@@ -158,6 +172,11 @@ h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 
   .hero-copy { max-width: 280px; font-size: 13px; }
   .hero-art { position: absolute; right: 0; bottom: -26px; width: 194px; height: 190px; margin: 0; opacity: .53; transform: scale(.7); transform-origin: right bottom; }
   .search-panel { gap: 2px; margin-right: 14px; margin-left: 14px; padding: 9px; }
+  .hotel-directory { margin-top: 42px; padding: 0 16px; }
+  .hotel-directory-grid { grid-template-columns: 1fr; gap: 12px; }
+  .directory-card { display: grid; grid-template-columns: 96px 1fr; }
+  .directory-art { height: 100%; min-height: 142px; }
+  .directory-info p { min-height: auto; }
   .search-field { padding: 0 8px; gap: 7px; }
   .field-icon { font-size: 17px; }
   .field-copy input, .field-copy select { font-size: 10px; }
