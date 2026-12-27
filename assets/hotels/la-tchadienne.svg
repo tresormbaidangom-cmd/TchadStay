@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="garden-sky" x2="0" y2="1"><stop stop-color="#c7dcd2"/><stop offset="1" stop-color="#f0ddb8"/></linearGradient>
+    <linearGradient id="bungalow" x2="0" y2="1"><stop stop-color="#f0dfbd"/><stop offset="1" stop-color="#c69d6d"/></linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#garden-sky)"/><circle cx="658" cy="91" r="42" fill="#e9ba6c"/>
+  <path d="M0 340 139 283l109 54 143-69 129 70 121-61 159 63v180H0z" fill="#8fa37a"/>
+  <rect y="430" width="800" height="90" fill="#71895f"/>
+  <path d="M126 399V223l273-135 275 135v176z" fill="url(#bungalow)" stroke="#a47d53" stroke-width="5"/>
+  <path d="m98 229 300-151 304 151-24 24-280-137-278 137z" fill="#805b3e"/>
+  <path d="M172 258h112v141H172zM507 258h112v141H507z" fill="#426569"/>
+  <path d="M164 250h128v12H164zM499 250h128v12H499z" fill="#f2e3c9"/>
+  <path d="M342 399V275c0-37 24-61 57-61s57 24 57 61v124z" fill="#65472f"/>
+  <path d="M0 469h800" stroke="#d8c18e" stroke-width="4" opacity=".6"/>
+  <g fill="#456d4b">
+    <path d="M67 366h32l-11 154H71z"/><path d="M83 368c-67-42-39-98-10-100 2 39 28 46 26 4 39 22 29 69-16 96z"/>
+    <path d="M699 369h32l-10 151h-22z"/><path d="M714 371c-63-42-38-98-10-101 3 39 28 46 26 4 39 22 29 69-16 97z"/>
+    <path d="M313 425c-45-31-26-64-4-66 2 26 18 31 18 3 25 15 19 45-14 63z"/>
+  </g>
+  <path d="M104 404h596l-25 26H130z" fill="#eadbbf"/>
+</svg>

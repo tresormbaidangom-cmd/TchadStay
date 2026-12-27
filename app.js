@@ -38,32 +38,32 @@ const stays = [
   {
     id: 'radisson-blu-demo', type: 'Hôtel', neighborhood: "N'Djamena",
     title: 'Radisson Blu', capacity: 2, rooms: 'Chambre · 1 grand lit',
-    price: 50000, rating: '4,80', image: 'assets/city-hotel.svg',
-    alt: 'Illustration de chambre d’hôtel pour la démonstration'
+    price: 50000, rating: '4,80', image: 'assets/hotels/radisson-blu.svg',
+    alt: 'Illustration fictive de façade d’hôtel moderne pour la démonstration'
   },
   {
     id: 'kempinski-demo', type: 'Hôtel', neighborhood: "N'Djamena",
     title: 'Kempinski', capacity: 2, rooms: 'Chambre · 1 grand lit',
-    price: 50000, rating: '4,80', image: 'assets/suite-sabangali.svg',
-    alt: 'Illustration de suite d’hôtel pour la démonstration'
+    price: 50000, rating: '4,80', image: 'assets/hotels/kempinski.svg',
+    alt: 'Illustration fictive d’une chambre d’hôtel élégante pour la démonstration'
   },
   {
     id: 'hotel-toumai-demo', type: 'Hôtel', neighborhood: "N'Djamena",
     title: 'Hôtel Toumaï', capacity: 2, rooms: 'Chambre · 1 grand lit',
-    price: 50000, rating: '4,80', image: 'assets/moursal-studio.svg',
-    alt: 'Illustration de chambre d’hôtel pour la démonstration'
+    price: 50000, rating: '4,80', image: 'assets/hotels/hotel-toumai.svg',
+    alt: 'Illustration fictive de façade d’hôtel inspirée du Sahel pour la démonstration'
   },
   {
     id: 'ledger-plaza-demo', type: 'Hôtel', neighborhood: "N'Djamena",
     title: 'Ledger Plaza', capacity: 2, rooms: 'Chambre · 1 grand lit',
-    price: 50000, rating: '4,80', image: 'assets/farcha-house.svg',
-    alt: 'Illustration d’hébergement pour la démonstration'
+    price: 50000, rating: '4,80', image: 'assets/hotels/ledger-plaza.svg',
+    alt: 'Illustration fictive d’hôtel avec piscine pour la démonstration'
   },
   {
     id: 'la-tchadienne-demo', type: 'Hôtel', neighborhood: "N'Djamena",
     title: 'La Tchadienne', capacity: 2, rooms: 'Chambre · 1 grand lit',
-    price: 50000, rating: '4,80', image: 'assets/chagoua-home.svg',
-    alt: 'Illustration d’hébergement pour la démonstration'
+    price: 50000, rating: '4,80', image: 'assets/hotels/la-tchadienne.svg',
+    alt: 'Illustration fictive de pavillon hôtelier entouré de verdure pour la démonstration'
   }
 ];
 
