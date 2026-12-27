@@ -64,6 +64,30 @@ const stays = [
     title: 'La Tchadienne', capacity: 2, rooms: 'Chambre · 1 grand lit',
     price: 50000, rating: '4,80', image: 'assets/hotels/la-tchadienne.svg',
     alt: 'Illustration fictive de pavillon hôtelier entouré de verdure pour la démonstration'
+  },
+  {
+    id: 'moundou-logone-demo', type: 'Hôtel', neighborhood: 'Moundou',
+    title: 'Hôtel Démo Logone', capacity: 2, rooms: 'Chambre · 1 grand lit',
+    price: 30000, rating: '4,70', image: 'assets/hotels/moundou-logone.svg',
+    alt: 'Illustration fictive d’hôtel avec véranda et palmiers à Moundou'
+  },
+  {
+    id: 'moundou-residence-demo', type: 'Hôtel', neighborhood: 'Moundou',
+    title: 'Résidence Démo de Moundou', capacity: 3, rooms: 'Chambre · 2 lits',
+    price: 42000, rating: '4,75', image: 'assets/hotels/moundou-residence.svg',
+    alt: 'Illustration fictive d’une chambre de résidence à Moundou'
+  },
+  {
+    id: 'abeche-ouaddai-demo', type: 'Hôtel', neighborhood: 'Abéché',
+    title: 'Auberge Démo Ouaddaï', capacity: 2, rooms: 'Chambre · 1 grand lit',
+    price: 28000, rating: '4,65', image: 'assets/hotels/abeche-ouaddai.svg',
+    alt: 'Illustration fictive d’une auberge sahélienne à Abéché'
+  },
+  {
+    id: 'abeche-ouara-demo', type: 'Hôtel', neighborhood: 'Abéché',
+    title: 'Hôtel Démo Ouara', capacity: 4, rooms: 'Chambre familiale · 2 lits',
+    price: 35000, rating: '4,72', image: 'assets/hotels/abeche-ouara.svg',
+    alt: 'Illustration fictive d’un hôtel avec cour ombragée à Abéché'
   }
 ];
 

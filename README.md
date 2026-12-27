@@ -1,6 +1,6 @@
 # TchadStay
 
-Prototype d'une plateforme de réservation d'hébergements au Tchad, avec un lancement prévu à N'Djamena.
+Prototype d'une plateforme de réservation d'hébergements au Tchad, avec un lancement prévu à N'Djamena et des exemples de démonstration à Moundou et Abéché.
 
 ## Lancer le prototype
 
@@ -14,4 +14,4 @@ Ouvrir `index.html` dans un navigateur. Le prototype est statique et ne nécessi
 - Demande de réservation avec paiement sur place ou Mobile Money
 - Formulaire de démonstration pour proposer un logement
 
-Les annonces sont des exemples de démonstration. Les cinq hôtels cités ont un tarif, une note, une capacité, une localisation et une disponibilité fictifs pour illustrer le parcours de réservation ; ils ne sont pas présentés comme partenaires confirmés. Les réservations sont simulées, et aucun paiement ni aucune demande n'est envoyé à un serveur.
+Toutes les annonces sont des exemples de démonstration. Les tarifs, notes, capacités, localisations, disponibilités et illustrations ne décrivent pas des offres réelles. « Hôtel Démo Logone », « Résidence Démo de Moundou », « Auberge Démo Ouaddaï » et « Hôtel Démo Ouara » sont des noms inventés ; les autres hôtels cités ne sont pas des partenaires confirmés. Les réservations sont simulées, et aucun paiement ni aucune demande n'est envoyé à un serveur.
