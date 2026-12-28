@@ -105,14 +105,21 @@ h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 
 .site-footer { min-height: 84px; padding: 22px max(6.2vw, 24px); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
 .footer-brand { color: var(--ink); font-size: 16px; }
 .footer-brand .brand-mark { width: 26px; height: 26px; font-size: 16px; }
+.footer-link { padding: 5px 0; border: 0; background: none; color: var(--green); font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer-link:hover { color: var(--green-dark); }
 
 .dialog { position: fixed; inset: 0; width: min(460px, calc(100% - 30px)); max-width: none; max-height: min(90vh, 760px); padding: 0; overflow: auto; border: 0; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 24px 90px rgba(14, 33, 24, .25); }
+.terms-dialog { width: min(640px, calc(100% - 30px)); }
 .dialog::backdrop { background: rgba(18, 31, 25, .52); backdrop-filter: blur(3px); }
 .dialog-close-form { position: sticky; z-index: 3; top: 0; height: 0; display: flex; justify-content: flex-end; }
 .dialog-close { width: 35px; height: 35px; margin: 12px 12px 0 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--ink); font-size: 24px; line-height: 1; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
 .dialog-content { padding: 35px 32px 32px; }
 .dialog-content h2 { margin-bottom: 11px; font-size: 28px; }
 .dialog-intro { margin-bottom: 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.legal-content h3 { margin: 20px 0 6px; font-size: 13px; }
+.legal-content > p:not(.eyebrow) { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.legal-content .legal-notice { padding: 10px 12px; border-left: 3px solid #c59b52; background: #f4f0e5; color: #625a49; }
+.legal-content > .primary-button { margin-top: 12px; }
 .stacked-form { display: grid; gap: 14px; }
 .stacked-form label { display: grid; gap: 7px; color: #404b44; font-size: 11px; font-weight: 700; }
 .stacked-form input, .stacked-form select, .stacked-form textarea { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid #dfe2dc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 12px; }
@@ -125,9 +132,13 @@ h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 
 .booking-detail { margin-bottom: 17px; color: var(--muted); font-size: 12px; }
 .booking-cost { padding: 13px 0; display: flex; justify-content: space-between; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .booking-cost strong { color: var(--ink); }
-.payment-options { display: grid; gap: 8px; margin: 17px 0; }
+.payment-options { min-width: 0; padding: 0; border: 0; display: grid; gap: 8px; margin: 17px 0; }
+.payment-options legend { margin-bottom: 9px; color: var(--ink); font-size: 11px; font-weight: 700; }
 .payment-option { padding: 11px 12px; display: flex; align-items: center; gap: 9px; border: 1px solid #e1e4de; border-radius: 8px; font-size: 11px; }
 .payment-option:has(input:checked) { border-color: var(--green); background: #f6f9f3; }
+.payment-demo-note { margin: 2px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.landlord-payment { margin: 17px 0; padding: 14px; display: grid; gap: 8px; border: 1px solid #e8dfcc; border-radius: 10px; background: #f8f5ed; color: #5d5547; font-size: 11px; line-height: 1.55; }
+.landlord-payment strong { color: var(--ink); font-size: 12px; }
 .booking-confirmation { padding: 32px 28px; text-align: center; }
 .confirmation-icon { width: 48px; height: 48px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 50%; background: #e8f1dc; color: var(--green); font-size: 23px; }
 .booking-confirmation h2 { margin-bottom: 10px; }

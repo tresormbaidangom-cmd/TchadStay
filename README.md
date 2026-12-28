@@ -11,7 +11,8 @@ Ouvrir `index.html` dans un navigateur. Le prototype est statique et ne nécessi
 - Recherche par quartier, dates et nombre de voyageurs
 - Filtrage des logements par type
 - Favoris enregistrés dans le navigateur
-- Demande de réservation avec paiement sur place ou Mobile Money
-- Formulaire de démonstration pour proposer un logement
+- Demande de réservation : paiement sur place ou options Mobile Money / banque simulées pour hôtels et appartements ; paiement direct au bailleur pour les maisons
+- Formulaire bailleur avec nom, téléphone/WhatsApp, ville, type de logement et prix, enregistré localement dans le navigateur
+- Conditions d’utilisation et informations de confidentialité accessibles depuis le pied de page
 
-Toutes les annonces sont des exemples de démonstration. Les tarifs, notes, capacités, localisations, disponibilités et illustrations ne décrivent pas des offres réelles. « Hôtel Démo Logone », « Résidence Démo de Moundou », « Auberge Démo Ouaddaï » et « Hôtel Démo Ouara » sont des noms inventés ; les autres hôtels cités ne sont pas des partenaires confirmés. Les réservations sont simulées, et aucun paiement ni aucune demande n'est envoyé à un serveur.
+Toutes les annonces sont des exemples de démonstration. Les tarifs, notes, capacités, localisations, disponibilités, contacts et illustrations ne décrivent pas des offres réelles. Les informations du formulaire bailleur et les favoris sont conservés dans le stockage local du navigateur ; rien n'est envoyé à un serveur. Les choix de paiement sont des exemples d'interface, pas des intégrations. Les réservations sont simulées et aucun paiement n'est effectué.

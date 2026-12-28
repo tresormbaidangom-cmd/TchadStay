@@ -126,6 +126,7 @@
     <footer class="site-footer">
       <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">T</span><span>Tchad<span class="brand-accent">Stay</span></span></a>
       <span>Des séjours simples, au cœur du Tchad.</span>
+      <button class="footer-link" id="terms-open">Conditions d’utilisation et confidentialité</button>
       <span>© 2026 TchadStay · N'Djamena</span>
     </footer>
 
@@ -138,18 +139,25 @@
       <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Fermer">×</button></form>
       <div class="dialog-content">
         <p class="eyebrow">DEVENEZ HÔTE</p>
-        <h2>Faites découvrir votre logement.</h2>
+        <h2>Proposez votre logement à la location.</h2>
         <p class="dialog-intro">Laissez vos coordonnées. Notre équipe vous accompagnera pour publier votre annonce.</p>
         <form id="host-form" class="stacked-form">
           <label>Votre nom<input name="name" required autocomplete="name" placeholder="Ex. Amina Mahamat"></label>
-          <label>Téléphone<input name="phone" required type="tel" autocomplete="tel" placeholder="+235 …"></label>
-          <label>Quartier du logement
-            <select name="district" required>
-              <option value="">Choisir un quartier</option>
-              <option>Centre-ville</option><option>Farcha</option><option>Sabangali</option><option>Moursal</option><option>Chagoua</option>
+          <label>Téléphone / WhatsApp<input name="phone" required type="tel" autocomplete="tel" placeholder="+235 …"></label>
+          <label>Ville
+            <select name="city" required>
+              <option value="">Choisir une ville</option>
+              <option>N'Djamena</option><option>Moundou</option><option>Abéché</option>
             </select>
           </label>
-          <button class="primary-button" type="submit">Envoyer ma demande</button>
+          <label>Type de logement
+            <select name="propertyType" required>
+              <option value="">Choisir un type</option>
+              <option>Maison</option><option>Appartement</option><option>Hôtel</option>
+            </select>
+          </label>
+          <label>Prix indicatif par nuit (FCFA)<input name="price" required type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 35000"></label>
+          <button class="primary-button" type="submit">Enregistrer ma proposition</button>
         </form>
         <p class="form-message" id="host-message" role="status"></p>
       </div>
@@ -162,6 +170,24 @@
         <h2>Votre prochain séjour vous attend.</h2>
         <p class="dialog-intro">La création de compte sera bientôt disponible. Pour cette démo, vous pouvez explorer les logements et enregistrer vos favoris sur cet appareil.</p>
         <button class="primary-button" id="account-done">Continuer à explorer</button>
+      </div>
+    </dialog>
+
+    <dialog id="terms-dialog" class="dialog terms-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Fermer">×</button></form>
+      <div class="dialog-content legal-content">
+        <p class="eyebrow">INFORMATIONS DU PROTOTYPE</p>
+        <h2>Conditions d’utilisation et confidentialité</h2>
+        <p class="legal-notice">Ce texte explique le fonctionnement de la démo ; il ne constitue pas un document juridique pour un service commercial.</p>
+        <h3>Utilisation du prototype</h3>
+        <p>TchadStay est une démonstration. Les annonces, prix, notes, contacts et disponibilités peuvent être fictifs. Une demande de réservation ne confirme pas un séjour et aucun paiement n’est traité.</p>
+        <h3>Propositions de logements</h3>
+        <p>Les informations saisies dans « Proposer un logement » sont enregistrées dans le stockage local de ce navigateur pour cette démonstration. Elles ne sont pas transmises à TchadStay ni à un bailleur. Elles restent sur cet appareil jusqu’à l’effacement des données du site dans le navigateur.</p>
+        <h3>Favoris et données techniques</h3>
+        <p>Les favoris sont également conservés localement. Le prototype n’a pas de compte utilisateur, de serveur de réservation ni de service de paiement connecté.</p>
+        <h3>Avant le lancement réel</h3>
+        <p>Les conditions définitives, la politique de confidentialité, les règles de réservation et les modalités de paiement devront être rédigées et vérifiées avant toute mise en service commerciale.</p>
+        <button class="primary-button" id="terms-done">J’ai compris</button>
       </div>
     </dialog>
   </body>

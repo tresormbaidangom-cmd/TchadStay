@@ -9,7 +9,7 @@ const stays = [
     id: 'jardin-farcha', type: 'Maison', neighborhood: 'Farcha',
     title: 'Maison paisible avec jardin', capacity: 5, rooms: '3 chambres · 4 lits',
     price: 48000, rating: '4,88', image: 'assets/farcha-house.svg',
-    alt: 'Maison contemporaine ouverte sur un jardin'
+    alt: 'Maison contemporaine ouverte sur un jardin', hostContact: '+235 XX XX XX XX (coordonnées fictives)'
   },
   {
     id: 'hotel-centre', type: 'Hôtel', neighborhood: 'Centre-ville',
@@ -27,7 +27,7 @@ const stays = [
     id: 'maison-chagoua', type: 'Maison', neighborhood: 'Chagoua',
     title: 'Maison familiale et spacieuse', capacity: 6, rooms: '3 chambres · 5 lits',
     price: 42000, rating: '4,95', image: 'assets/chagoua-home.svg',
-    alt: 'Intérieur chaleureux d’une maison familiale'
+    alt: 'Intérieur chaleureux d’une maison familiale', hostContact: '+235 XX XX XX XX (coordonnées fictives)'
   },
   {
     id: 'hotel-sabangali', type: 'Hôtel', neighborhood: 'Sabangali',
@@ -97,6 +97,7 @@ const resultsCount = document.querySelector('#results-count');
 const bookingDialog = document.querySelector('#booking-dialog');
 const hostDialog = document.querySelector('#host-dialog');
 const accountDialog = document.querySelector('#account-dialog');
+const termsDialog = document.querySelector('#terms-dialog');
 const dateFormatter = new Intl.NumberFormat('fr-FR');
 let selectedType = 'Tous';
 let favoritesOnly = false;
@@ -173,6 +174,22 @@ function openBooking(stay) {
   const start = document.querySelector('#checkin').value;
   const end = document.querySelector('#checkout').value;
   const bookingContent = document.querySelector('#booking-content');
+  const isHouse = stay.type === 'Maison';
+  const paymentChoices = isHouse
+    ? `<div class="landlord-payment">
+        <strong>Paiement à effectuer directement auprès du bailleur</strong>
+        <span>Contact du bailleur (fictif) : ${stay.hostContact}</span>
+        <span>Aucun paiement en ligne n’est proposé pour les maisons.</span>
+      </div>`
+    : `<fieldset class="payment-options">
+        <legend>Choisissez un mode de paiement (démo)</legend>
+        <label class="payment-option"><input type="radio" name="payment" value="place" checked> Payer sur place</label>
+        <label class="payment-option"><input type="radio" name="payment" value="airtel"> Airtel Money</label>
+        <label class="payment-option"><input type="radio" name="payment" value="moov"> Moov Money</label>
+        <label class="payment-option"><input type="radio" name="payment" value="nita"> Nita</label>
+        <label class="payment-option"><input type="radio" name="payment" value="bank"> Virement bancaire (banques du Tchad)</label>
+        <p class="payment-demo-note">Options affichées pour la démonstration uniquement : aucun paiement n’est connecté.</p>
+      </fieldset>`;
   bookingContent.innerHTML = `
     <img class="booking-photo" src="${stay.image}" alt="${stay.alt}">
     <div class="booking-body">
@@ -181,11 +198,8 @@ function openBooking(stay) {
       <p class="booking-detail">${stay.rooms} · jusqu'à ${stay.capacity} voyageurs</p>
       <div class="booking-cost"><span>${dateFormatter.format(stay.price)} FCFA × ${nights} nuit${nights > 1 ? 's' : ''}</span><strong>${dateFormatter.format(stay.price * nights)} FCFA</strong></div>
       <form id="booking-form">
-        <div class="payment-options">
-          <label class="payment-option"><input type="radio" name="payment" value="place" checked> Payer sur place</label>
-          <label class="payment-option"><input type="radio" name="payment" value="mobile"> Mobile Money (à confirmer avec l'hôte)</label>
-        </div>
-        <button class="primary-button" type="submit">Demander une réservation</button>
+        ${paymentChoices}
+        <button class="primary-button" type="submit">${isHouse ? 'Envoyer une demande au bailleur' : 'Demander une réservation'}</button>
       </form>
     </div>`;
   bookingContent.querySelector('#booking-form').addEventListener('submit', confirmBooking);
@@ -204,13 +218,25 @@ function confirmBooking(event) {
     if (note) note.textContent = 'La date de départ doit être après la date d’arrivée.';
     return;
   }
-  const payment = new FormData(event.currentTarget).get('payment');
+  const payment = activeStay.type === 'Maison'
+    ? 'Paiement à effectuer directement auprès du bailleur'
+    : new FormData(event.currentTarget).get('payment');
+  const paymentLabels = {
+    place: 'Paiement sur place',
+    airtel: 'Airtel Money (non connecté)',
+    moov: 'Moov Money (non connecté)',
+    nita: 'Nita (non connecté)',
+    bank: 'Virement bancaire (non connecté)'
+  };
+  const paymentText = activeStay.type === 'Maison'
+    ? `${payment}. Contact du bailleur (fictif) : ${activeStay.hostContact}.`
+    : `Mode choisi : ${paymentLabels[payment] || paymentLabels.place}.`;
   document.querySelector('#booking-content').innerHTML = `
     <div class="booking-confirmation">
       <div class="confirmation-icon" aria-hidden="true">✓</div>
       <p class="eyebrow">DEMANDE PRÉPARÉE</p>
       <h2>Votre séjour vous attend.</h2>
-      <p>Votre demande pour <strong>${activeStay.title}</strong> est prête. Dans la version complète, l'hôte sera contacté pour confirmer la disponibilité${payment === 'mobile' ? ' et les modalités Mobile Money' : ''}.</p>
+      <p>Votre demande pour <strong>${activeStay.title}</strong> est prête. ${paymentText} Dans la version complète, la disponibilité devra être confirmée par l’hôte. Aucun paiement n’a été effectué.</p>
       <button class="primary-button" id="booking-done">Continuer à explorer</button>
     </div>`;
   document.querySelector('#booking-done').addEventListener('click', () => bookingDialog.close());
@@ -260,9 +286,30 @@ document.querySelector('#account-open').addEventListener('click', () => accountD
 document.querySelector('#account-done').addEventListener('click', () => accountDialog.close());
 document.querySelector('#host-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  document.querySelector('#host-message').textContent = 'Merci ! Votre demande est enregistrée dans cette démo. Notre équipe vous contactera dans la version complète.';
-  event.currentTarget.reset();
+  const formData = new FormData(event.currentTarget);
+  const proposal = {
+    name: String(formData.get('name')).trim(),
+    phone: String(formData.get('phone')).trim(),
+    city: String(formData.get('city')),
+    propertyType: String(formData.get('propertyType')),
+    price: Number(formData.get('price')),
+    submittedAt: new Date().toISOString()
+  };
+  const message = document.querySelector('#host-message');
+  try {
+    const savedProposals = JSON.parse(localStorage.getItem('tchadstay-host-proposals') || '[]');
+    if (!Array.isArray(savedProposals)) throw new Error('Les propositions enregistrées ne sont pas dans un format valide.');
+    savedProposals.push(proposal);
+    localStorage.setItem('tchadstay-host-proposals', JSON.stringify(savedProposals));
+    message.textContent = `Merci ${proposal.name} ! Votre proposition pour ${proposal.propertyType} à ${proposal.city}, au prix indicatif de ${dateFormatter.format(proposal.price)} FCFA par nuit, est enregistrée sur cet appareil. Cette démo ne l’envoie pas à l’équipe TchadStay.`;
+    event.currentTarget.reset();
+  } catch (error) {
+    console.error('Impossible d’enregistrer la proposition de logement localement.', error);
+    message.textContent = 'Impossible d’enregistrer la proposition dans ce navigateur. Vérifiez son espace de stockage et réessayez.';
+  }
 });
+document.querySelector('#terms-open').addEventListener('click', () => termsDialog.showModal());
+document.querySelector('#terms-done').addEventListener('click', () => termsDialog.close());
 
 const today = new Date();
 const tomorrow = new Date(today);
