@@ -59,6 +59,8 @@ h1 span { color: var(--green); }
 .search-button, .primary-button { min-height: 47px; padding: 0 19px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 11px; background: var(--green); color: white; font-size: 12px; font-weight: 700; transition: background .2s, transform .2s; }
 .search-button:hover, .primary-button:hover { transform: translateY(-1px); background: var(--green-dark); }
 .search-button span { font-size: 20px; }
+.search-message { grid-column: 1 / -1; margin: 0 9px; color: #a53d33; font-size: 11px; }
+.search-message:empty { display: none; }
 
 .stays-section { max-width: 1130px; margin: 64px auto 70px; padding: 0 24px; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
@@ -79,6 +81,7 @@ h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 
 .listing-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s; }
 .listing-card:hover .listing-image img { transform: scale(1.035); }
 .badge { position: absolute; top: 12px; left: 12px; padding: 7px 10px; border-radius: 20px; background: rgba(255, 255, 255, .93); color: var(--ink); font-size: 9px; font-weight: 700; }
+.proposal-badge { position: absolute; top: 42px; left: 12px; padding: 6px 9px; border-radius: 16px; background: #f7edda; color: #72552a; font-size: 9px; font-weight: 700; }
 .favorite-button { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #39413c; font-size: 21px; line-height: 1; }
 .favorite-button.is-favorite { color: #b44d48; }
 .listing-info { padding: 13px 2px 0; }
@@ -86,9 +89,11 @@ h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 
 .listing-title { margin: 0 0 4px; font-size: 13px; font-weight: 700; }
 .rating { flex: 0 0 auto; color: #333c36; font-size: 11px; }
 .rating span { color: #d29b39; }
+.proposal-rating { max-width: 90px; color: #795d30; font-size: 9px; text-align: right; }
 .listing-meta { margin: 0; color: var(--muted); font-size: 11px; }
 .listing-price { margin: 10px 0 0; color: #344039; font-size: 11px; }
 .listing-price strong { color: var(--ink); font-size: 14px; }
+.local-price-note { color: #78613a; font-size: 9px; }
 .empty-state { padding: 52px 20px; text-align: center; }
 .empty-state > span { color: var(--green); font-size: 36px; }
 .empty-state h3 { margin: 12px 0 7px; font-family: Georgia, serif; font-size: 24px; font-weight: 500; }
@@ -130,6 +135,8 @@ h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 
 .booking-body .eyebrow { margin-bottom: 7px; }
 .booking-body h2 { margin-bottom: 6px; font-size: 27px; }
 .booking-detail { margin-bottom: 17px; color: var(--muted); font-size: 12px; }
+.booking-dates { margin: -7px 0 15px; color: var(--green); font-size: 11px; font-weight: 600; }
+.proposal-disclaimer { margin: -5px 0 14px; padding: 9px 11px; border-radius: 7px; background: #f7edda; color: #72552a; font-size: 10px; line-height: 1.5; }
 .booking-cost { padding: 13px 0; display: flex; justify-content: space-between; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .booking-cost strong { color: var(--ink); }
 .payment-options { min-width: 0; padding: 0; border: 0; display: grid; gap: 8px; margin: 17px 0; }

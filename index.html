@@ -85,6 +85,7 @@
           </span>
         </label>
         <button class="search-button" id="search-button"><span aria-hidden="true">⌕</span> Rechercher</button>
+        <p class="search-message" id="search-message" role="status"></p>
       </section>
 
       <section class="stays-section" id="stays">
@@ -115,7 +116,7 @@
       <section class="host-banner">
         <div>
           <p class="eyebrow">VOUS AVEZ UN LOGEMENT ?</p>
-          <h2>Accueillez le monde chez vous.</h2>
+          <h2>Proposez votre logement à la location.</h2>
           <p>Rejoignez les hôtes TchadStay et faites découvrir votre quartier.</p>
         </div>
         <button class="light-button" id="host-banner-open">Proposer mon logement <span aria-hidden="true">→</span></button>
@@ -156,6 +157,7 @@
               <option>Maison</option><option>Appartement</option><option>Hôtel</option>
             </select>
           </label>
+          <label>Nombre maximum de voyageurs<input name="capacity" required type="number" min="1" max="5" step="1" inputmode="numeric" placeholder="Ex. 4"></label>
           <label>Prix indicatif par nuit (FCFA)<input name="price" required type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 35000"></label>
           <button class="primary-button" type="submit">Enregistrer ma proposition</button>
         </form>
